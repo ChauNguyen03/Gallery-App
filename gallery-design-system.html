@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery App — Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Surface */
+  --white:#FFFFFF;
+  --bg-page:#F6F6F7;
+  --bg-selected:#EBF4FF;
+  --disabled:#F1F1F1;
+  --bg-surface-hover:#F5F5F5;
+  /* Text */
+  --black-admin:#303030;
+  --black-store:#121212;
+  --text-primary:#303030;
+  --text-secondary:#616161;
+  --text-subtle:#6D7175;
+  --text-muted:#8A8A8A;
+  --text-link:#005BD3;
+  /* Border */
+  --border:#E3E3E3;
+  --border-subtle:#ECECEC;
+  --border-focus:#005BD3;
+  /* Status */
+  --red-text:#8E0B21;
+  --red-fill:#E51C00;
+  --red-bg:#FFF2F2;
+  --success:#14881B;
+  --warn-bg:#FFF6E0;
+  --warn-text:#5E4200;
+  /* Radius */
+  --r-sm:4px; --r-md:8px; --r-lg:12px; --r-full:999px;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg-page); color:var(--black-admin);
+  font-family:Inter,-apple-system,sans-serif; font-size:13px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 24px 80px;}
+
+/* ---- page chrome ---- */
+.page-title{font-size:20px;font-weight:600;margin:0 0 4px;}
+.page-sub{font-size:13px;color:var(--text-secondary);margin:0 0 28px;}
+.section{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;margin-bottom:16px;}
+.section > h2{font-size:15px;font-weight:600;margin:0 0 2px;}
+.section > .hint{font-size:12px;color:var(--text-muted);margin:0 0 16px;}
+.sub-h{font-size:12px;font-weight:600;color:var(--text-secondary);margin:20px 0 10px;}
+.sub-h:first-of-type{margin-top:0;}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.divider{height:1px;background:var(--border);margin:20px -20px;}
+
+/* ---- colors ---- */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;}
+.sw{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;}
+.sw .chip{height:52px;border-bottom:1px solid var(--border-subtle);}
+.sw .meta{padding:8px 10px;}
+.sw .nm{font-size:12px;font-weight:500;}
+.sw .hx{font-size:11px;color:var(--text-muted);font-variant-numeric:tabular-nums;}
+.sw .use{font-size:11px;color:var(--text-secondary);margin-top:3px;}
+
+/* ---- type ---- */
+.type-tbl{width:100%;border-collapse:collapse;}
+.type-tbl th{font-size:11px;font-weight:600;color:var(--text-muted);text-align:left;padding:0 12px 8px 0;border-bottom:1px solid var(--border);}
+.type-tbl td{padding:11px 12px 11px 0;border-bottom:1px solid var(--border-subtle);vertical-align:middle;}
+.type-tbl td.spec{font-size:11px;color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.t-page{font-size:15px;font-weight:600;}
+.t-subpage{font-size:14px;font-weight:600;}
+.t-tab{font-size:13px;font-weight:600;}
+.t-subtab{font-size:13px;font-weight:500;}
+.t-field{font-size:13px;font-weight:500;}
+.t-subfield{font-size:12px;font-weight:400;color:var(--text-secondary);}
+.t-value{font-size:13px;font-weight:400;}
+.t-hint{font-size:11px;font-weight:400;color:var(--text-muted);}
+
+/* ---- scale strips ---- */
+.strip{display:flex;gap:10px;flex-wrap:wrap;}
+.tok{border:1px solid var(--border);border-radius:var(--r-md);padding:10px 12px;min-width:96px;}
+.tok .box{background:var(--bg-selected);border:1px solid var(--text-link);height:32px;margin-bottom:8px;}
+.tok .lb{font-size:11px;color:var(--text-secondary);font-variant-numeric:tabular-nums;}
+.tok .lb b{color:var(--black-admin);font-weight:600;}
+.sp{display:flex;align-items:flex-end;gap:12px;}
+.sp i{display:block;background:var(--text-link);height:20px;}
+.sp span{display:block;font-size:11px;color:var(--text-muted);text-align:center;margin-top:6px;}
+
+/* ---- buttons ---- */
+.btn{font-family:inherit;font-size:13px;font-weight:500;border-radius:var(--r-md);
+  padding:7px 14px;border:1px solid transparent;cursor:pointer;display:inline-flex;
+  align-items:center;gap:6px;line-height:20px;}
+.btn-black{background:var(--black-admin);color:var(--white);}
+.btn-black:hover{background:#1a1a1a;}
+.btn-white{background:var(--white);color:var(--black-admin);border-color:var(--border);}
+.btn-white:hover{background:var(--bg-surface-hover);}
+.btn-link{background:var(--white);color:var(--text-link);border-color:var(--border);}
+.btn-link:hover{background:var(--bg-surface-hover);}
+.btn-red{background:var(--red-fill);color:var(--white);}
+.btn-red:hover{background:#c41700;}
+.btn:disabled{background:var(--disabled);color:var(--text-muted);border-color:var(--border);cursor:not-allowed;}
+.btn svg{width:14px;height:14px;}
+.cap{font-size:11px;color:var(--text-muted);margin-top:6px;}
+.btn-cell{display:flex;flex-direction:column;align-items:flex-start;}
+
+/* ---- tabs ---- */
+.device-tabs{display:inline-flex;border:1px solid var(--border);border-radius:var(--r-md);padding:2px;background:var(--white);gap:2px;}
+.device-tabs button{font-family:inherit;font-size:13px;font-weight:500;color:var(--text-secondary);
+  background:transparent;border:1px solid transparent;border-radius:var(--r-sm);padding:5px 12px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;}
+.device-tabs button.on{background:var(--bg-selected);border-color:var(--text-link);color:var(--text-link);}
+.switch-tabs{display:flex;border-bottom:1px solid var(--border);gap:20px;}
+.switch-tabs button{font-family:inherit;font-size:13px;font-weight:500;color:var(--text-secondary);
+  background:none;border:none;border-bottom:2px solid transparent;padding:0 0 9px;cursor:pointer;margin-bottom:-1px;}
+.switch-tabs button.on{color:var(--text-link);border-bottom-color:var(--text-link);font-weight:600;}
+
+/* ---- messages ---- */
+.note{display:flex;gap:9px;background:var(--bg-selected);border:1px solid var(--border);
+  border-radius:var(--r-md);padding:10px 12px;font-size:12px;color:var(--black-admin);}
+.note.warn{background:var(--warn-bg);color:var(--warn-text);border-color:#EBD9A8;}
+.note.crit{background:var(--red-bg);color:var(--red-text);border-color:#F5C9C9;}
+.note.ok{background:#F0FAF0;color:var(--success);border-color:#C6E7C6;}
+.note svg{flex:none;width:15px;height:15px;margin-top:1px;}
+.popup{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--white);
+  max-width:400px;box-shadow:0 4px 16px rgba(0,0,0,.10);overflow:hidden;}
+.popup .ttl{font-size:14px;font-weight:600;padding:14px 16px 0;}
+.popup .bd{display:flex;gap:9px;padding:10px 16px 16px;font-size:12px;color:var(--text-secondary);}
+.popup .bd svg{flex:none;width:15px;height:15px;margin-top:1px;color:#B98900;}
+.popup .ft{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;background:var(--bg-page);border-top:1px solid var(--border);}
+
+/* ---- checkbox / toggle ---- */
+.ck{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;}
+.ck i{width:16px;height:16px;border:1px solid #8C9196;border-radius:var(--r-sm);background:var(--white);
+  display:inline-flex;align-items:center;justify-content:center;flex:none;}
+.ck.on i{background:var(--black-admin);border-color:var(--black-admin);}
+.ck.on i svg{width:10px;height:10px;color:#fff;}
+.ck.off i svg{display:none;}
+.ck.dis{color:var(--text-muted);cursor:not-allowed;}
+.ck.dis i{background:var(--disabled);border-color:var(--border);}
+.tg{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:500;cursor:pointer;}
+.tg i{width:34px;height:20px;border-radius:var(--r-full);background:#B5B5B5;position:relative;flex:none;transition:.15s;}
+.tg i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:var(--r-full);background:#fff;transition:.15s;}
+.tg.on i{background:var(--black-admin);}
+.tg.on i::after{left:16px;}
+.tg.dis i{background:var(--disabled);border:1px solid var(--border);}
+.tg.dis{color:var(--text-muted);}
+
+/* ---- tab bar (accordion sections) ---- */
+.tabbar{border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;max-width:340px;background:var(--white);}
+.tabbar .r{display:flex;align-items:center;gap:10px;padding:11px 14px;font-size:13px;font-weight:500;
+  border-bottom:1px solid var(--border);cursor:pointer;}
+.tabbar .r:last-child{border-bottom:none;}
+.tabbar .r:hover{background:var(--bg-surface-hover);}
+.tabbar .r.open{background:var(--bg-page);}
+.tabbar .r .ico{color:var(--text-link);display:flex;}
+.tabbar .r .ico.mut{color:var(--text-muted);}
+.tabbar .r .chev{margin-left:auto;color:var(--text-muted);}
+.tabbar .r.acc{border:2px solid var(--text-link);border-radius:var(--r-md);margin:6px;background:var(--bg-selected);}
+.tabbar .more{font-size:11px;font-weight:600;color:var(--text-muted);padding:9px 14px;background:var(--bg-page);border-bottom:1px solid var(--border);letter-spacing:.03em;}
+
+/* ---- field bar ---- */
+.fields{max-width:340px;}
+.f{margin-bottom:14px;}
+.f label{display:block;font-size:13px;font-weight:500;margin-bottom:5px;}
+.f .sub{font-size:12px;color:var(--text-muted);margin:-2px 0 6px;}
+.f input,.f .sel{width:100%;font-family:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--border);
+  border-radius:var(--r-md);background:var(--white);color:var(--black-admin);}
+.f input:focus{outline:2px solid var(--text-link);outline-offset:-1px;border-color:var(--text-link);}
+.f .sel{display:flex;align-items:center;justify-content:space-between;color:var(--text-secondary);}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.f .swatchfield{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:var(--r-md);padding:6px 10px;background:var(--white);}
+.f .swatchfield .dot{width:18px;height:18px;border-radius:var(--r-sm);border:1px solid var(--border-subtle);background:var(--black-store);flex:none;}
+.f .swatchfield span{font-size:13px;color:var(--text-secondary);}
+
+/* ---- slider ---- */
+.slider{max-width:340px;}
+.slider .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.slider .val{font-size:12px;color:var(--text-secondary);border:1px solid var(--border);border-radius:var(--r-sm);padding:2px 8px;font-variant-numeric:tabular-nums;}
+.track{height:4px;border-radius:var(--r-full);background:var(--border);position:relative;}
+.track .fill{position:absolute;left:0;top:0;bottom:0;width:42%;background:var(--black-admin);border-radius:var(--r-full);}
+.track .knob{position:absolute;left:42%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:var(--r-full);
+  background:var(--white);border:1px solid #8C9196;box-shadow:0 1px 2px rgba(0,0,0,.15);}
+
+/* ---- setting style block ---- */
+.styleblock{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--white);padding:16px;max-width:520px;}
+.styleblock .hd{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:14px;}
+.styleblock .hd .ico{color:var(--text-link);display:flex;}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.tile{position:relative;}
+.tile .box{aspect-ratio:1/1;border:1px solid var(--border);border-radius:var(--r-md);background:var(--white);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;}
+.tile.on .box{border:2px solid var(--text-link);}
+.tile .cap2{font-size:11px;color:var(--text-secondary);text-align:center;margin-top:6px;}
+.tile.on .cap2{color:var(--text-link);font-weight:500;}
+.tile .pencil{position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:var(--r-sm);
+  background:var(--white);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+  color:var(--text-secondary);cursor:pointer;}
+.tile .pencil svg{width:11px;height:11px;}
+.tile.add .box{border:1px dashed #B5B5B5;color:var(--text-muted);background:var(--bg-page);}
+.tile.add .box svg{width:18px;height:18px;}
+.mini-title{font-size:11px;font-weight:600;color:var(--black-store);}
+.mini-sub{font-size:9px;color:var(--text-muted);}
+.pill{font-size:8px;padding:3px 9px;border-radius:var(--r-full);line-height:1;}
+.pill.d{background:var(--black-store);color:#fff;}
+.pill.l{background:#fff;color:var(--black-store);border:1px solid var(--border);}
+
+/* ---- preview blocks ---- */
+.previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;}
+.pv{border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--white);}
+.pv .lb{font-size:11px;font-weight:600;color:var(--text-secondary);padding:9px 12px;border-bottom:1px solid var(--border);background:var(--bg-page);}
+.pv .stage{height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;}
+.pv .stage.dark{background:#64748B;position:relative;}
+.pv-title{font-size:15px;font-weight:600;color:var(--black-store);}
+.pv-sub{font-size:12px;color:var(--text-secondary);}
+.hotspot{position:relative;width:26px;height:26px;}
+.hotspot .core{position:absolute;inset:0;border-radius:var(--r-full);background:#fff;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.2);z-index:1;}
+.hotspot .core svg{width:12px;height:12px;color:var(--black-store);}
+.hotspot .ring{position:absolute;inset:-6px;border-radius:var(--r-full);background:var(--text-link);opacity:.22;
+  animation:pulse 1.8s ease-out infinite;}
+@keyframes pulse{0%{transform:scale(.75);opacity:.35;}100%{transform:scale(1.35);opacity:0;}}
+@media (prefers-reduced-motion:reduce){.hotspot .ring{animation:none;}}
+.arrow{width:26px;height:26px;border-radius:var(--r-full);background:#fff;display:flex;align-items:center;
+  justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.25);color:var(--black-store);}
+.arrow svg{width:12px;height:12px;}
+.carousel-row{display:flex;align-items:center;justify-content:space-between;width:100%;}
+.dots{display:flex;gap:5px;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);}
+.dots i{width:6px;height:6px;border-radius:var(--r-full);background:rgba(255,255,255,.55);}
+.dots i.on{background:#fff;width:14px;border-radius:var(--r-full);}
+@media(max-width:640px){.tiles{grid-template-columns:repeat(3,1fr);}.f2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1 class="page-title">Gallery App — Design system</h1>
+<p class="page-sub">Sample sheet v1. Every value below is a token used by the app's editor UI. Hex codes follow Shopify Polaris.</p>
+
+<!-- COLOR -->
+<div class="section">
+  <h2>Color</h2>
+  <p class="hint">16 values. Nothing outside this list should appear in a mockup.</p>
+
+  <div class="sub-h">Surface</div>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="nm">White</div><div class="hx">#FFFFFF</div><div class="use">Cards, modals, fields</div></div></div>
+    <div class="sw"><div class="chip" style="background:#F6F6F7"></div><div class="meta"><div class="nm">Background — page</div><div class="hx">#F6F6F7</div><div class="use">Page behind cards</div></div></div>
+    <div class="sw"><div class="chip" style="background:#EBF4FF"></div><div class="meta"><div class="nm">Background — selected</div><div class="hx">#EBF4FF</div><div class="use">Active tab, selected card</div></div></div>
+    <div class="sw"><div class="chip" style="background:#F1F1F1"></div><div class="meta"><div class="nm">Disabled</div><div class="hx">#F1F1F1</div><div class="use">Inactive control fill</div></div></div>
+    <div class="sw"><div class="chip" style="background:#F5F5F5"></div><div class="meta"><div class="nm">Surface — hover</div><div class="hx">#F5F5F5</div><div class="use">Overlay on any light surface</div></div></div>
+  </div>
+  <p class="cap">Hover is an overlay — use the same value on white cards, gray rows, and blue-tinted tabs.</p>
+
+  <div class="sub-h">Black</div>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#303030"></div><div class="meta"><div class="nm">Black — admin</div><div class="hx">#303030</div><div class="use">Editor UI text & fills</div></div></div>
+    <div class="sw"><div class="chip" style="background:#121212"></div><div class="meta"><div class="nm">Black — storefront</div><div class="hx">#121212</div><div class="use">Preview blocks only</div></div></div>
+  </div>
+
+  <div class="sub-h">Text</div>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#303030"></div><div class="meta"><div class="nm">Text — primary</div><div class="hx">#303030</div><div class="use">Labels, field names</div></div></div>
+    <div class="sw"><div class="chip" style="background:#616161"></div><div class="meta"><div class="nm">Text — secondary</div><div class="hx">#616161</div><div class="use">Field hints, sub-text</div></div></div>
+    <div class="sw"><div class="chip" style="background:#6D7175"></div><div class="meta"><div class="nm">Text — subtle</div><div class="hx">#6D7175</div><div class="use">Section descriptions</div></div></div>
+    <div class="sw"><div class="chip" style="background:#8A8A8A"></div><div class="meta"><div class="nm">Text — muted</div><div class="hx">#8A8A8A</div><div class="use">Inline hints, placeholders</div></div></div>
+    <div class="sw"><div class="chip" style="background:#005BD3"></div><div class="meta"><div class="nm">Text — link/selected</div><div class="hx">#005BD3</div><div class="use">Links, emphasis, focus</div></div></div>
+  </div>
+  <p class="cap">Text — primary uses the same hex as Black — admin. Four levels of hierarchy from primary (darkest/most important) to muted (lightest/least important).</p>
+
+  <div class="sub-h">Border</div>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#E3E3E3"></div><div class="meta"><div class="nm">Border — default</div><div class="hx">#E3E3E3</div><div class="use">Fields, cards, tabs</div></div></div>
+    <div class="sw"><div class="chip" style="background:#ECECEC"></div><div class="meta"><div class="nm">Border — subtle</div><div class="hx">#ECECEC</div><div class="use">Inner dividers</div></div></div>
+    <div class="sw"><div class="chip" style="background:#005BD3"></div><div class="meta"><div class="nm">Border — focus/selected</div><div class="hx">#005BD3</div><div class="use">Focused field, selected state</div></div></div>
+  </div>
+
+  <div class="sub-h">Status</div>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#8E0B21"></div><div class="meta"><div class="nm">Red — text</div><div class="hx">#8E0B21</div><div class="use">Error message</div></div></div>
+    <div class="sw"><div class="chip" style="background:#E51C00"></div><div class="meta"><div class="nm">Red — fill</div><div class="hx">#E51C00</div><div class="use">Destructive button</div></div></div>
+    <div class="sw"><div class="chip" style="background:#FFF2F2"></div><div class="meta"><div class="nm">Red — background</div><div class="hx">#FFF2F2</div><div class="use">Error banner</div></div></div>
+    <div class="sw"><div class="chip" style="background:#14881B"></div><div class="meta"><div class="nm">Success</div><div class="hx">#14881B</div><div class="use">Saved / published</div></div></div>
+    <div class="sw"><div class="chip" style="background:#FFF6E0"></div><div class="meta"><div class="nm">Warning — background</div><div class="hx">#FFF6E0</div><div class="use">Unsaved-changes banner</div></div></div>
+    <div class="sw"><div class="chip" style="background:#5E4200"></div><div class="meta"><div class="nm">Warning — text</div><div class="hx">#5E4200</div><div class="use">On warning background</div></div></div>
+  </div>
+</div>
+
+<!-- TYPE -->
+<div class="section">
+  <h2>Typography</h2>
+  <p class="hint">Inter. Five sizes, three weights. Each row maps a role in the editor to one combination.</p>
+  <table class="type-tbl">
+    <tr><th style="width:28%">Role</th><th style="width:18%">Size / weight</th><th style="width:14%">Color</th><th>Example</th></tr>
+    <tr><td>Page heading</td><td class="spec">15 / 600</td><td class="spec">#303030</td><td class="t-page">Gallery settings</td></tr>
+    <tr><td>Section heading</td><td class="spec">14 / 600</td><td class="spec">#303030</td><td class="t-subpage">Image Appearance</td></tr>
+    <tr><td>Tab name</td><td class="spec">13 / 600</td><td class="spec">#303030</td><td class="t-tab">Images/Videos</td></tr>
+    <tr><td>Field name</td><td class="spec">13 / 500</td><td class="spec">#303030</td><td class="t-field">Corner radius</td></tr>
+    <tr><td>Value / option</td><td class="spec">13 / 400</td><td class="spec">#303030</td><td class="t-value">Full width</td></tr>
+    <tr><td>Section description</td><td class="spec">13 / 400</td><td class="spec">#6D7175</td><td style="color:#6D7175;">Control how your images look.</td></tr>
+    <tr><td>Field hint</td><td class="spec">12 / 400</td><td class="spec">#616161</td><td class="t-subfield">Switch to % to scale with image size</td></tr>
+    <tr><td>Inline hint</td><td class="spec">11 / 400</td><td class="spec">#8A8A8A</td><td class="t-hint">— unavailable with Slider layout</td></tr>
+  </table>
+</div>
+
+<!-- SHAPE -->
+<div class="section">
+  <h2>Radius, spacing, border</h2>
+  <p class="hint">Four radii, seven spacing steps, two border widths.</p>
+
+  <div class="sub-h">Radius</div>
+  <div class="strip">
+    <div class="tok"><div class="box" style="border-radius:4px"></div><div class="lb"><b>4px</b> — chips, checkbox</div></div>
+    <div class="tok"><div class="box" style="border-radius:8px"></div><div class="lb"><b>8px</b> — buttons, fields</div></div>
+    <div class="tok"><div class="box" style="border-radius:12px"></div><div class="lb"><b>12px</b> — cards, modals</div></div>
+    <div class="tok"><div class="box" style="border-radius:999px"></div><div class="lb"><b>999px</b> — toggle, dots</div></div>
+  </div>
+
+  <div class="sub-h">Spacing</div>
+  <div class="sp">
+    <div><i style="width:4px"></i><span>4</span></div>
+    <div><i style="width:6px"></i><span>6</span></div>
+    <div><i style="width:8px"></i><span>8</span></div>
+    <div><i style="width:12px"></i><span>12</span></div>
+    <div><i style="width:16px"></i><span>16</span></div>
+    <div><i style="width:20px"></i><span>20</span></div>
+    <div><i style="width:24px"></i><span>24</span></div>
+  </div>
+
+  <div class="sub-h">Border width</div>
+  <div class="row">
+    <div style="border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;">1px #E3E3E3 — default</div>
+    <div style="border:2px solid var(--text-link);border-radius:8px;padding:7px 13px;font-size:12px;color:var(--text-link);">2px #005BD3 — focus / selected</div>
+  </div>
+</div>
+
+<!-- BUTTONS -->
+<div class="section">
+  <h2>Buttons</h2>
+  <p class="hint">Button is the primary commit action. Cancel and Delete all are secondary actions.</p>
+  
+  <div class="sub-h">Primary button</div>
+  <div class="row" style="gap:20px;align-items:flex-start;">
+    <div class="btn-cell"><button class="btn btn-black">Button</button><span class="cap">Default state</span></div>
+    <div class="btn-cell"><button class="btn btn-black" disabled>Button</button><span class="cap">Disabled state</span></div>
+    <div class="btn-cell"><button class="btn btn-black"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add hotspot</button><span class="cap">With icon</span></div>
+  </div>
+
+  <div class="sub-h">Secondary buttons</div>
+  <div class="row" style="gap:20px;align-items:flex-start;">
+    <div class="btn-cell"><button class="btn btn-white">Cancel</button><span class="cap">White outline</span></div>
+    <div class="btn-cell"><button class="btn btn-red">Delete all</button><span class="cap">Destructive action</span></div>
+  </div>
+  <p class="cap" style="margin-top:14px">Hover on button = 4% black overlay on light buttons; darken fill on dark buttons. Focus = 2px #005BD3 border. Disabled = #F1F1F1 fill, #8A8A8A text.</p>
+</div>
+
+<!-- TABS -->
+<div class="section">
+  <h2>Tabs</h2>
+  <p class="hint">Two patterns only. Device tabs sit inside a panel; switch tabs sit above a content area.</p>
+
+  <div class="sub-h">Device tab — sets which breakpoint you are editing</div>
+  <div class="device-tabs">
+    <button class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect x="2" y="4" width="20" height="13" rx="1"/><path d="M8 21h8"/></svg>Desktop</button>
+    <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>Tablet</button>
+    <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect x="7" y="2" width="10" height="20" rx="2"/></svg>Mobile</button>
+  </div>
+  <p class="cap">Selected: 1px blue border + #EBF4FF fill + blue label.</p>
+
+  <div class="sub-h">Switch tab — swaps the content source below</div>
+  <div class="switch-tabs" style="max-width:340px">
+    <button class="on">Images</button>
+    <button>Products</button>
+    <button>Collections</button>
+  </div>
+  <p class="cap">Selected: 2px blue underline, weight 600.</p>
+</div>
+
+<!-- MESSAGES -->
+<div class="section">
+  <h2>Messages</h2>
+  <p class="hint">Inline note for context. Popup only when the user is about to lose data.</p>
+
+  <div class="sub-h">Inline note</div>
+  <div style="display:grid;gap:10px;max-width:520px">
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg><div>Overridden by Gallery popup. Edit in the Gallery popup tab.</div></div>
+    <div class="note warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 17h.01"/></svg><div>Leaving now will delete any unsaved hotspot changes.</div></div>
+    <div class="note crit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg><div>Enter a label before applying.</div></div>
+    <div class="note ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div>Gallery published to Dawn.</div></div>
+  </div>
+
+  <div class="sub-h">Warning popup</div>
+  <div class="popup">
+    <div class="ttl">Leave hotspot settings with unsaved changes?</div>
+    <div class="bd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 17h.01"/></svg><div>Leaving now will delete any unsaved hotspot changes.</div></div>
+    <div class="ft"><button class="btn btn-white">Stay</button><button class="btn btn-red">Leave</button></div>
+  </div>
+</div>
+
+<!-- CONTROLS -->
+<div class="section">
+  <h2>Checkbox &amp; toggle</h2>
+  <p class="hint">Checkbox for choosing among options. Toggle for turning one feature on, with its dependent fields nested beneath.</p>
+  <div class="row" style="gap:28px">
+    <label class="ck on"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></i>One by one</label>
+    <label class="ck off"><i><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></i>By column</label>
+    <label class="ck dis"><i><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></i>By row</label>
+  </div>
+  <div class="row" style="gap:28px;margin-top:16px">
+    <label class="tg on"><i></i>Enable load more</label>
+    <label class="tg"><i></i>Enable share</label>
+    <label class="tg dis"><i></i>Mute <span class="t-hint" style="font-weight:400">— locked while autoplay is on</span></label>
+  </div>
+</div>
+
+<!-- TAB BAR -->
+<div class="section">
+  <h2>Tab bar</h2>
+  <p class="hint">Left sidebar of the gallery editor. Gray fill means the section is expanded, not selected.</p>
+  <div class="tabbar">
+    <div class="r open"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>Images/Videos<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M18 15l-6-6-6 6"/></svg></span></div>
+    <div class="r"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>Layout<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M6 9l6 6 6-6"/></svg></span></div>
+    <div class="r"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M4 7h16M4 12h10M4 17h13"/></svg></span>Heading &amp; Description<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M6 9l6 6 6-6"/></svg></span></div>
+    <div class="more">More</div>
+    <div class="r"><span class="ico mut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span>Gallery popup<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M6 9l6 6 6-6"/></svg></span></div>
+    <div class="r"><span class="ico mut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M12 3v18M3 12h18"/></svg></span>Animations<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M6 9l6 6 6-6"/></svg></span></div>
+    <div class="r acc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span>Global style<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M6 9l6 6 6-6"/></svg></span></div>
+  </div>
+  <p class="cap">Accent icons above the “More” divider, muted icons below. Global style keeps the blue border + tint.</p>
+</div>
+
+<!-- FIELD BAR -->
+<div class="section">
+  <h2>Field bar</h2>
+  <p class="hint">Label always sits above the input. Two fields per row only when the pair belongs together.</p>
+
+  <div class="sub-h">One field per row</div>
+  <div class="fields">
+    <div class="f"><label>Button text</label><input value="Shop now"></div>
+    <div class="f"><label>Load more type</label><div class="sel">Button<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M6 9l6 6 6-6"/></svg></div></div>
+    <div class="f"><label>Label</label><div class="sub">Shown instead of the product or collection name.</div><input value="Summer tote"></div>
+  </div>
+
+  <div class="sub-h">Two fields per row</div>
+  <div class="fields">
+    <div class="f2">
+      <div class="f"><label>Border radius</label><input value="8 px"></div>
+      <div class="f"><label>Border width</label><input value="1 px"></div>
+    </div>
+    <div class="f"><label>Background color</label><div class="swatchfield"><span class="dot"></span><span>#121212</span></div></div>
+  </div>
+</div>
+
+<!-- SLIDER -->
+<div class="section">
+  <h2>Slider bar</h2>
+  <p class="hint">Used where the exact number matters less than the feel — opacity, speed, spacing.</p>
+  <div class="slider">
+    <div class="top"><label class="t-field">Speed</label><span class="val">2100 ms</span></div>
+    <div class="track"><div class="fill"></div><div class="knob"></div></div>
+  </div>
+</div>
+
+<!-- SETTING STYLE BLOCK -->
+<div class="section">
+  <h2>Setting style block</h2>
+  <p class="hint">One block per style type on the Global presets page. Click the tile to apply it, the pencil to edit it.</p>
+  <div class="styleblock">
+    <div class="hd"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span>Text style</div>
+    <div class="tiles">
+      <div class="tile on">
+        <div class="box"><span class="mini-title">Title</span><span class="mini-sub">Sub-text</span></div>
+        <div class="pencil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div>
+        <div class="cap2">Style 1</div>
+      </div>
+      <div class="tile">
+        <div class="box"><span class="mini-title" style="font-family:Georgia,serif;font-style:italic">Title</span><span class="mini-sub">Sub-text</span></div>
+        <div class="pencil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div>
+        <div class="cap2">Style 2</div>
+      </div>
+      <div class="tile">
+        <div class="box"><span class="mini-title" style="letter-spacing:.12em;text-transform:uppercase;font-size:10px">Title</span><span class="mini-sub">Sub-text</span></div>
+        <div class="pencil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div>
+        <div class="cap2">Style 3</div>
+      </div>
+      <div class="tile add">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="cap2">Add new style</div>
+      </div>
+    </div>
+  </div>
+  <p class="cap">Selected = 2px blue border + blue caption. No check badge. Same grid for Button, Hotspot and Carousel style.</p>
+</div>
+
+<!-- PREVIEW BLOCKS -->
+<div class="section">
+  <h2>Preview blocks</h2>
+  <p class="hint">Live samples inside a style editor. These use storefront black #121212, not admin black.</p>
+  <div class="previews">
+
+    <div class="pv">
+      <div class="lb">Text style</div>
+      <div class="stage">
+        <div class="pv-title">Title</div>
+        <div class="pv-sub">Sub-text</div>
+      </div>
+    </div>
+
+    <div class="pv">
+      <div class="lb">Button style</div>
+      <div class="stage" style="gap:12px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+          <span style="background:#121212;color:#fff;font-size:12px;padding:7px 18px;border-radius:8px">Shop now</span>
+          <span class="t-hint">Normal</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+          <span style="background:#fff;color:#121212;border:1px solid #121212;font-size:12px;padding:6px 17px;border-radius:8px">Shop now</span>
+          <span class="t-hint">Hover / pressed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pv">
+      <div class="lb">Hotspot style</div>
+      <div class="stage dark">
+        <div class="hotspot"><span class="ring"></span><span class="core"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.6-7-9.7A4.3 4.3 0 0112 8a4.3 4.3 0 017 3.3C19 16.4 12 21 12 21z"/></svg></span></div>
+        <div style="font-size:11px;color:#fff;">Style 01</div>
+      </div>
+    </div>
+
+    <div class="pv">
+      <div class="lb">Carousel style</div>
+      <div class="stage dark" style="padding:0 12px">
+        <div class="carousel-row">
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></span>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></span>
+        </div>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div>
+</body>
+</html>
