@@ -2,6 +2,8 @@
 
 Workspace for Sprint 02 deliverables. Design tokens and component rules come from [`../design.md`](../design.md) and [`../gallery-design-system.html`](../gallery-design-system.html).
 
+**Design references for dev:** [design-references.md](design-references.md) — all screenshots and live links in one page. Feature list: [Feature.xlsx](Feature.xlsx).
+
 ## Sprint info
 
 | Item | Value |
