@@ -7,7 +7,7 @@
 
 | # | Status | What the shopper sees | Next action → goes to |
 |---|--------|-----------------------|-----------------------|
-| S0 | Default | Product card (image, name, price). Size and color are **not** shown. "Choose options" button hidden. | Hover product card → S1 |
+| S0 | Default | Product card (image, name, price). Size, color and option summary ("5 colors, 5 sizes") are **not** shown. "Choose options" button hidden. | Hover product card → S1 |
 | S1 | Hover | "Choose options" button shown on the product card. | Click "Choose options" → S2 · Move mouse away → S0 |
 | S2 | Options Open | Size and color options displayed. Nothing selected. No "Add to cart" button. | Select a size and/or a color → S3 |
 | S3 | Option Selected | Selected size / color shown as selected. | Size **and** color selected? Yes → S4 · No → select the missing option → S3 |
