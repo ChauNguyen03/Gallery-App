@@ -1,6 +1,6 @@
 ---
 name: function-decomposition
-description: Break a Gallery App feature (e.g. "Lookbook – Adjust column width for each block") into a function decomposition: feature → functions → sub-functions, as an Excel file. Use whenever the user asks for function decomposition, a functional breakdown, or a feature tree for a requirement.
+description: Break a Gallery App feature (e.g. "Lookbook – Layout settings") into a function decomposition: feature → functions → sub-functions, as an Excel file. Use whenever the user asks for function decomposition, a functional breakdown, or a feature tree for a requirement.
 ---
 
 # Function decomposition

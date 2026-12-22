@@ -1,4 +1,4 @@
-# Function decomposition: Adjust column width for each block
+# Function decomposition: Layout settings
 
 **Editor:** Lookbook
 **Solution:** Allow merchant to set the number of columns each block takes, e.g. Main image = 3 columns, Product card = 1 column.
@@ -36,7 +36,7 @@
 
 ```mermaid
 flowchart TD
-    A["Adjust column width for each block"]
+    A["Layout settings"]
     A --> E["Editor (merchant)"]
     A --> D["Data / save"]
     A --> S["Storefront (shopper)"]
