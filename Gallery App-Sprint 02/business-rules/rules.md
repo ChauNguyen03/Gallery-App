@@ -9,7 +9,7 @@ Learned from the user's feedback. Follow these every time.
 - Columns: BR ID | Feature | Sub-function | BR Group | Rule.
 - Sub-function column: the sub-function name. If there is none, the function name.
 - Order rules as in the decomposition.
-- One row per BR group for each function.
+- One row per BR group for each function, only when the point can't be included in an existing row.
 - Each point on its own line in the cell.
 - BR Group names have no numbers.
 - Each BR Group cell has a note: key question and main checks (from the BR Groups sheet).
@@ -27,6 +27,8 @@ Learned from the user's feedback. Follow these every time.
 - Options that depend on another value: group them in the same rule, no duplicate lines.
   E.g. "List: Numbered, Horizontal, Minimal." / "Row, Slider: Left align, Right align, Center align."
 - No repeats across rows. If a rule only repeats another, remove it.
+- Don't break a rule into a new row if it can be included in an existing one.
+  E.g. "Mobile: 1 card per row." goes inside the cards-per-row data rule, not its own System logic row.
 - Write only rule groups the user gave facts for. Skip a group if no rule is needed.
 
 ## No guessing
