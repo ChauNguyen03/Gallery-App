@@ -5,6 +5,8 @@ description: Create a user flow / flowchart for a Gallery App feature from a scr
 
 # Flow generator
 
+Read and follow `Gallery App-Sprint 02/flowcharts/rules.md` first. It holds the user's feedback rules.
+
 Turns one screenshot + one short description into a flowchart a BA/QA can review and dev can build from.
 
 ## Inputs (from the user)
