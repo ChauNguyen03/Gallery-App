@@ -15,6 +15,7 @@ Learned from the user's feedback. Follow these every time.
 
 ## IDs
 - Keep the original IDs. Renumber only when asked.
+- When sub-functions move to another function, give them new IDs under that function (e.g. F4.1, F4.2) and update links in Impacted area.
 
 ## File
 - One Excel file per feature: `decomposition/<feature>.xlsx`.
