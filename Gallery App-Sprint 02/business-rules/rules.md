@@ -8,7 +8,8 @@ Learned from the user's feedback. Follow these every time.
 ## Table
 - Columns: BR ID | Function | Sub-function | BR Group | Rule.
 - Function column: the function name. Sub-function column: the sub-function name, blank if there is none.
-- Order rules as in the decomposition.
+- Order rules exactly as the function table (function, then sub-function order).
+- One sub-function per row. If a rule covers 2 sub-functions, write a row for each.
 - One row per BR group for each function, only when the point can't be included in an existing row.
 - Each point on its own line in the cell.
 - BR Group names have no numbers.
@@ -27,7 +28,7 @@ Learned from the user's feedback. Follow these every time.
 - Options that depend on another value: group them in the same rule, no duplicate lines.
   E.g. "List: Numbered, Horizontal, Minimal." / "Row, Slider: Left align, Right align, Center align."
 - No repeats across rows. If a rule only repeats another, remove it.
-- Don't break a rule into a new row if it can be included in an existing one.
+- Within one sub-function, don't break a rule into a new row if it can be included in an existing one.
   E.g. "Mobile: 1 card per row." goes inside the cards-per-row data rule, not its own System logic row.
 - Write only rule groups the user gave facts for. Skip a group if no rule is needed.
 
