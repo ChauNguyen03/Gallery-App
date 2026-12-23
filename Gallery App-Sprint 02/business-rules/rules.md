@@ -16,7 +16,8 @@ Learned from the user's feedback. Follow these every time.
 - Each BR Group cell has a note: key question and main checks (from the BR Groups sheet).
 
 ## BR Groups
-- Data rule, Constraint rule, Process rule, Computation rule, Access rule, System logic rule, Definition.
+- Data rule, Constraint rule, Process rule, Computation rule, Access rule, System logic rule, Definition, Factor combination.
+- A rule for the whole function (not one sub-function) goes first in that function, with Sub-function blank.
 - Add a new group only when the user gives one, with its key question and main checks.
 
 ## Writing a rule
