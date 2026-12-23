@@ -5,6 +5,8 @@ description: Break a Gallery App feature (e.g. "Lookbook – Layout settings") i
 
 # Function decomposition
 
+Read and follow `Gallery App-Sprint 02/decomposition/rules.md` first. It holds the user's feedback rules.
+
 Turns one feature into a list of functions and sub-functions. Nothing else.
 
 ## Scope
