@@ -18,7 +18,7 @@ Learned from the user's feedback. Follow these every time.
 
 ## File
 - One Excel file per feature: `decomposition/<feature>.xlsx`.
-- Columns: Feature | ID | Function | Sub-ID | Sub-function.
+- Columns: Feature | ID | Function | Sub-ID | Sub-function | Impacted area.
 - No Description or Area column.
 
 ## Working

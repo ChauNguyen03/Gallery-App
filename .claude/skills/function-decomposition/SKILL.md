@@ -25,7 +25,7 @@ Turns one feature into a list of functions and sub-functions. Nothing else.
 Excel file, one sheet, saved as `Gallery App-Sprint 02/decomposition/<feature-name>.xlsx` (kebab-case).
 
 - Row 1: title `Function Decomposition — <Editor>: <Feature>`.
-- Row 4: header. Columns: **Feature | ID | Function | Sub-ID | Sub-function**.
+- Row 4: header. Columns: **Feature | ID | Function | Sub-ID | Sub-function | Impacted area**.
 - One row per sub-function. IDs: F1, F2… and F1.1, F1.2…
 - No Description or Area column.
 
