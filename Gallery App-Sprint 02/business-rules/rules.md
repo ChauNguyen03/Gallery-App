@@ -6,8 +6,8 @@ Learned from the user's feedback. Follow these every time.
 - Write rules only after the user finishes the functions and asks.
 
 ## Table
-- Columns: BR ID | Feature | Sub-function | BR Group | Rule.
-- Sub-function column: the sub-function name. If there is none, the function name.
+- Columns: BR ID | Function | Sub-function | BR Group | Rule.
+- Function column: the function name. Sub-function column: the sub-function name, blank if there is none.
 - Order rules as in the decomposition.
 - One row per BR group for each function, only when the point can't be included in an existing row.
 - Each point on its own line in the cell.
