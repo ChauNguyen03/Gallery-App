@@ -6,7 +6,7 @@ Learned from the user's feedback. Follow these every time.
 - Write rules only after the user finishes the functions and asks.
 
 ## Table
-- Columns: BR ID | Function | Sub-function | BR Group | Rule.
+- Columns: BR ID | Function | Sub-function | BR Group | Rule | New feature.
 - Function column: the function name. Sub-function column: the sub-function name, blank if there is none.
 - Order rules exactly as the function table (function, then sub-function order).
 - One sub-function per row. Exception: when 2 sub-functions have exactly the same rule, merge them into one row (list both functions and sub-functions).

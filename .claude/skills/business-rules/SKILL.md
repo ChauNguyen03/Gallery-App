@@ -9,6 +9,6 @@ Read and follow `Gallery App-Sprint 02/business-rules/rules.md` first. It holds 
 
 File: `Gallery App-Sprint 02/business-rules/business-rules.xlsx`.
 - Sheet "BR Groups": BR Group | Key question | Main checks.
-- Sheet "Business Rules": BR ID | Function | Sub-function | BR Group | Rule.
+- Sheet "Business Rules": BR ID | Function | Sub-function | BR Group | Rule | New feature.
 
 Function names come from `Gallery App-Sprint 02/decomposition/<feature>.xlsx`.
