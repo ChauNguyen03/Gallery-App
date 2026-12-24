@@ -33,6 +33,9 @@ Learned from the user's feedback. Follow these every time.
   E.g. "Mobile: 1 card per row." goes inside the cards-per-row data rule, not its own System logic row.
 - Write only rule groups the user gave facts for. Skip a group if no rule is needed.
 
+## Only what is asked
+- Don't write any content (rows, columns, examples) until the user requests it. A new sheet starts empty.
+
 ## No guessing
 - Don't guess values or defaults. Ask at most 3 short questions.
 - If an answer doesn't fit the values, ask before writing it.
