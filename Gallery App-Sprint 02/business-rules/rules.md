@@ -9,7 +9,7 @@ Learned from the user's feedback. Follow these every time.
 - Columns: BR ID | Function | Sub-function | BR Group | Rule.
 - Function column: the function name. Sub-function column: the sub-function name, blank if there is none.
 - Order rules exactly as the function table (function, then sub-function order).
-- One sub-function per row. If a rule covers 2 sub-functions, write a row for each.
+- One sub-function per row. Exception: when 2 sub-functions have exactly the same rule, merge them into one row (list both functions and sub-functions).
 - One row per BR group for each function, only when the point can't be included in an existing row.
 - Each point on its own line in the cell.
 - BR Group names have no numbers.
