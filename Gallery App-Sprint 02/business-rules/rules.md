@@ -23,7 +23,8 @@ Learned from the user's feedback. Follow these every time.
 ## Writing a rule
 - Short sentences, full meaning.
 - Say "user", not "merchant".
-- Data rule: only data type, allowed values, default, total.
+- Data rule: only data type, value, default, total.
+- Write "Value:" (not "Allowed values:") to keep it short.
 - Dropdown: "Data type: option in dropdown list."
 - Use a fixed list when given (e.g. 25%, 50%, 75%), not a range.
 - Options that depend on another value: group them in the same rule, no duplicate lines.
